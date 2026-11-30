@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "TREAT-MMTB 2026: Tuberculosis Detection and Cavity Segmentation on Chest X-rays"
+authors:
+  - family-names: Hwang
+    given-names: Eunchan
+repository-code: "https://github.com/danielh325/eunchan_tb"
+keywords:
+  - "tuberculosis"
+  - "chest X-ray"
+  - "segmentation"
+  - "foundation models"
+  - "MICCAI"
