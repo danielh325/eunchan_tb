@@ -13,6 +13,18 @@ My submission code for the **TREAT-MMTB challenge (MICCAI 2026)**. The challenge
 | Task 1 – cavity classification | 4-model ensemble (DenseNet-201, EfficientNetV2-S, ResNet-50D, EVA-X ordinal head) | **Accuracy 0.847 · AUC 0.919** |
 | Task 1 – cavity segmentation | 3 frozen-encoder decoders (RAD-DINO, CheXFound, EVA-X), gated by the classifier | Dice ≈ 0.21–0.23 after fixing the label-orientation bug below |
 
+### Task 2 on hospitals the model never saw
+
+F1 at a fixed 0.5 threshold. The challenge submission was chosen before external validation was finished. The paper then recommends a simpler model that does better on both external sites.
+
+| Model | Internal | Shenzhen | Montgomery |
+|---|---|---|---|
+| **RAD-DINO + LoRA, no mixup (paper's final model)** | 0.991 | **0.897** | **0.898** |
+| RAD-DINO + CheXFound (challenge submission) | **0.993** | 0.843 | 0.820 |
+| All 5 encoders | 0.989 | 0.771 | 0.835 |
+
+The best internal score did not give the best external score, which is the paper's main point.
+
 ## How it works
 
 **Task 2 – TB detection**
@@ -44,5 +56,5 @@ Code/               evaluation + preprocessing notebooks
 ```
 
 ## Limitations
-- The external-domain F1 (0.77 Shenzhen / 0.83 Montgomery for the 5-model ensemble) is well below the internal number. Domain shift is still the main open problem.
+- Even the paper's final model loses about 0.09 F1 on external hospitals (0.991 internal, about 0.90 external). Domain shift is still the main open problem.
 - Most scripts hard-code cluster paths. Use `kaggle/` for a portable run.
