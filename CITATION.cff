@@ -1,14 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this work, please cite it as below."
 type: software
-title: "TREAT-MMTB 2026: Tuberculosis Detection and Cavity Segmentation on Chest X-rays"
+title: "Domain-Aware Tuberculosis Screening with a LoRA-Adapted Chest X-Ray Foundation Model"
+version: 1.0.0
+date-released: 2026-12-25
 authors:
   - family-names: Hwang
     given-names: Eunchan
+    orcid: "https://orcid.org/0009-0001-1444-4169"
 repository-code: "https://github.com/danielh325/eunchan_tb"
 keywords:
   - "tuberculosis"
   - "chest X-ray"
-  - "segmentation"
   - "foundation models"
+  - "domain generalization"
   - "MICCAI"
+preferred-citation:
+  type: conference-paper
+  title: "Domain-Aware Tuberculosis Screening with a LoRA-Adapted Chest X-Ray Foundation Model"
+  authors:
+    - family-names: Hwang
+      given-names: Eunchan
+      orcid: "https://orcid.org/0009-0001-1444-4169"
+  collection-title: "Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges"
+  year: 2026
+  publisher:
+    name: "Springer Nature Switzerland"
+  volume: "LNCS 17265"
+  url: "https://papers.miccai.org/miccai-2026-sat/TREAT-MMTB_011.html"
