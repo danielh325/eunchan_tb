@@ -12,6 +12,7 @@ Duke University
 <a href="https://openreview.net/forum?id=uRjWTUT6Mi"><img alt="OpenReview: Forum" src="https://img.shields.io/badge/OpenReview-Forum-8C1B13?style=flat-square"></a>
 <a href="https://treat-mmtb.mi2rl.co/"><img alt="Challenge: TREAT-MMTB" src="https://img.shields.io/badge/Challenge-TREAT--MMTB-555555?style=flat-square"></a>
 <a href="https://github.com/danielh325/eunchan_tb/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6A1B9A?style=flat-square"></a>
 
 <img src="Task2_0615/Task2/paper/gradcam_3col_1193_3_v2.png" alt="Original X-ray, lung crop and Grad-CAM for a normal case and a TB case" width="80%">
 
@@ -178,7 +179,7 @@ Thanks to the TREAT-MMTB 2026 organizers for the data. This work builds on [RAD-
 
 ## License
 
-No license has been chosen for this code yet, so please ask before reusing it. The CheXFound files in `Code/vendor/` keep their Apache 2.0 license.
+The code is released under the [MIT License](LICENSE). The third-party files in the `Code/vendor/` folders (CheXFound and EVA-X) keep their own licenses, which are included there.
 
 ## Contact
 

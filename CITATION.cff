@@ -8,6 +8,7 @@ authors:
   - family-names: Hwang
     given-names: Eunchan
     orcid: "https://orcid.org/0009-0001-1444-4169"
+license: MIT
 repository-code: "https://github.com/danielh325/eunchan_tb"
 keywords:
   - "tuberculosis"
