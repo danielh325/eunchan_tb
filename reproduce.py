@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Recompute the external F1 scores in Tables 2 and 3 of the paper from the saved predictions.
+"""Recompute the external F1 scores in Tables 2 and 3 of the paper from the saved predictions,
+and show accuracy, precision and recall next to them.
 
     python reproduce.py
 
@@ -37,7 +38,8 @@ def read_probabilities(path):
         return {row["new_id"]: float(row["prob_tb"]) for row in csv.DictReader(f)}
 
 
-def f1_score(pattern, names, site):
+def four_metrics(pattern, names, site):
+    """Accuracy, precision, recall and F1 at the fixed threshold."""
     runs = [read_probabilities(str(pattern).format(name=n, site=site)) for n in names]
     if any(run.keys() != runs[0].keys() for run in runs):
         raise ValueError(f"{names} do not cover the same {site} images")
@@ -48,18 +50,22 @@ def f1_score(pattern, names, site):
         tp += has_tb and flagged
         fp += flagged and not has_tb
         fn += has_tb and not flagged
-    return 2 * tp / (2 * tp + fp + fn)
+    total = len(runs[0])
+    return (total - fp - fn) / total, tp / (tp + fp), tp / (tp + fn), 2 * tp / (2 * tp + fp + fn)
 
 
 def main():
-    print(f"{'Table':<6}{'Model':<26}{'Shenzhen':>9}{'Paper':>8}{'Montgomery':>12}{'Paper':>8}")
+    print(f"{'Table':<6}{'Model':<26}{'Place':<12}{'Accuracy':>9}{'Precision':>11}{'Recall':>8}{'F1':>8}{'Paper F1':>10}")
     mismatches = 0
-    for table, model, pattern, names, shenzhen, montgomery in PUBLISHED:
-        scores = [f1_score(pattern, names, site) for site in ("shenzhen", "montgomery")]
-        ok = all(abs(s - p) < 5.1e-5 for s, p in zip(scores, (shenzhen, montgomery)))
-        mismatches += not ok
-        print(f"{table:<6}{model:<26}{scores[0]:>9.4f}{shenzhen:>8.4f}{scores[1]:>12.4f}"
-              f"{montgomery:>8.4f}{'' if ok else '  MISMATCH'}")
+    for table, model, pattern, names, *published in PUBLISHED:
+        row_ok = True
+        for site, paper_f1 in zip(("shenzhen", "montgomery"), published):
+            accuracy, precision, recall, f1 = four_metrics(pattern, names, site)
+            ok = abs(f1 - paper_f1) < 5.1e-5
+            row_ok &= ok
+            print(f"{table:<6}{model:<26}{site.title():<12}{accuracy:>9.4f}{precision:>11.4f}{recall:>8.4f}"
+                  f"{f1:>8.4f}{paper_f1:>10.4f}{'' if ok else '  MISMATCH'}")
+        mismatches += not row_ok
     print(f"\n{len(PUBLISHED) - mismatches} of {len(PUBLISHED)} rows match the paper.")
     return 1 if mismatches else 0
 

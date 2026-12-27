@@ -23,6 +23,7 @@
 
 ## News
 
+- **2026-12-26** · Accuracy, precision and recall now stand next to every F1 score.
 - **2026-12-25** · Code release v1.0.0, with saved predictions and a script that checks them against the paper.
 - **2026-09-21** · Poster at TREAT-MMTB, MICCAI 2026.
 
@@ -30,7 +31,7 @@
 
 - [x] Training, inference and evaluation code for both challenge tasks
 - [x] Saved predictions for the internal and external test sets
-- [x] `reproduce.py`, which recomputes the paper's external results
+- [x] `reproduce.py`, which recomputes the paper's external results, with accuracy, precision and recall
 - [ ] Trained weights (not in this release)
 
 ## Results
@@ -46,7 +47,55 @@ F1 at a threshold of 0.5, fixed before evaluation. Shenzhen (662 images) and Mon
 | DenseNet-121 | 0.9863 | 0.7202 | 0.6607 | – |
 | ConvNeXt-Tiny | 0.9857 | 0.7282 | 0.6947 | – |
 
-Internal and challenge-set scores are the values reported in the paper. Live standings are on the [official leaderboard](https://treat-mmtb.mi2rl.co/).
+**All four metrics for our model**, at the same threshold:
+
+| Place | AUC | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Internal | 0.9996 | 0.9918 | 0.9967 | 0.9859 | 0.9913 |
+| Shenzhen | 0.9605 | 0.8958 | 0.9033 | 0.8899 | 0.8966 |
+| Montgomery | 0.9737 | 0.9058 | 0.8261 | 0.9828 | 0.8976 |
+| TBX11K, all 8,400 images | 0.9085 | 0.6058 | 0.1899 | 0.9613 | 0.3172 |
+
+Precision is the share of its alarms that are TB. Recall is the share of TB it finds. In Montgomery it finds 57 of 58 people with TB, but about one alarm in six is false. TBX11K is the hardest test, see [Limitations](#limitations). For the challenge set only the F1 is reported.
+
+<details>
+<summary><b>All four metrics for every model</b></summary>
+
+<br>
+
+| Model | Place | AUC | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| RAD-DINO + CheXFound | Internal | 0.9999 | 0.9933 | 0.9989 | 0.9870 | 0.9929 |
+| RAD-DINO + CheXFound | Shenzhen | 0.9328 | 0.8338 | 0.8087 | 0.8810 | 0.8433 |
+| RAD-DINO + CheXFound | Montgomery | 0.9683 | 0.8188 | 0.7037 | 0.9828 | 0.8201 |
+| 5-encoder ensemble | Internal | 0.9998 | 0.9897 | 0.9967 | 0.9815 | 0.9890 |
+| 5-encoder ensemble | Shenzhen | 0.8711 | 0.7402 | 0.6981 | 0.8601 | 0.7707 |
+| 5-encoder ensemble | Montgomery | 0.9218 | 0.8623 | 0.8421 | 0.8276 | 0.8348 |
+| Swin-Tiny | Internal | 0.9989 | 0.9887 | 0.9967 | 0.9793 | 0.9879 |
+| Swin-Tiny | Shenzhen | 0.8088 | 0.7356 | 0.7218 | 0.7798 | 0.7496 |
+| Swin-Tiny | Montgomery | 0.8703 | 0.7899 | 0.7636 | 0.7241 | 0.7434 |
+| DenseNet-121 | Internal | 0.9987 | 0.9871 | 0.9956 | 0.9772 | 0.9863 |
+| DenseNet-121 | Shenzhen | 0.7798 | 0.6631 | 0.6226 | 0.8542 | 0.7202 |
+| DenseNet-121 | Montgomery | 0.8200 | 0.7246 | 0.6852 | 0.6379 | 0.6607 |
+| ConvNeXt-Tiny | Internal | 0.9992 | 0.9866 | 0.9945 | 0.9772 | 0.9857 |
+| ConvNeXt-Tiny | Shenzhen | 0.7726 | 0.6752 | 0.6330 | 0.8571 | 0.7282 |
+| ConvNeXt-Tiny | Montgomery | 0.8728 | 0.7899 | 0.8919 | 0.5690 | 0.6947 |
+| Ours: remove the lung crop | Internal | 0.9996 | 0.9923 | 1.0000 | 0.9837 | 0.9918 |
+| Ours: remove the lung crop | Shenzhen | 0.9280 | 0.8520 | 0.8628 | 0.8423 | 0.8524 |
+| Ours: remove the lung crop | Montgomery | 0.9526 | 0.8768 | 0.8596 | 0.8448 | 0.8522 |
+| Ours: ordinary stratified split | Internal | 0.9999 | 0.9985 | 0.9989 | 0.9978 | 0.9984 |
+| Ours: ordinary stratified split | Shenzhen | 0.9706 | 0.9169 | 0.9194 | 0.9167 | 0.9180 |
+| Ours: ordinary stratified split | Montgomery | 0.9707 | 0.7826 | 0.6628 | 0.9828 | 0.7917 |
+| Ours: light augmentation only | Internal | 0.9999 | 0.9959 | 0.9957 | 0.9957 | 0.9957 |
+| Ours: light augmentation only | Shenzhen | 0.9557 | 0.8852 | 0.8672 | 0.9137 | 0.8899 |
+| Ours: light augmentation only | Montgomery | 0.9787 | 0.7391 | 0.6196 | 0.9828 | 0.7600 |
+| Ours: no domain-generalization augmentation | Internal | 0.9997 | 0.9974 | 0.9978 | 0.9967 | 0.9973 |
+| Ours: no domain-generalization augmentation | Shenzhen | 0.9574 | 0.8973 | 0.9558 | 0.8363 | 0.8921 |
+| Ours: no domain-generalization augmentation | Montgomery | 0.9793 | 0.7464 | 0.6237 | 1.0000 | 0.7682 |
+
+</details>
+
+Internal and challenge-set F1 scores are the values reported in the paper. `reproduce.py` recomputes accuracy, precision, recall and F1 at the two outside hospitals. The rest comes from the saved results in `Task2_0615/Task2/CSV/master_results_all_models.csv`. Live standings are on the [official leaderboard](https://treat-mmtb.mi2rl.co/).
 
 <details>
 <summary><b>What mattered: ablation</b></summary>
@@ -151,7 +200,7 @@ kaggle/             runbooks for Kaggle GPUs
 ## Limitations
 
 - F1 still drops by about 0.09 at unseen hospitals and 0.16 on the challenge set.
-- The model struggles with people who are sick but do not have TB. On all 8,400 TBX11K images, which include 3,800 of them, F1 falls to 0.32 (AUC 0.91). The paper's 0.80 uses a balanced 1,600-image subset.
+- The model struggles with people who are sick but do not have TB. On all 8,400 TBX11K images, which include 3,800 of them, F1 falls to 0.32 (AUC 0.91): it finds 96 of 100 people with TB, but only 19 of 100 alarms are right. The paper's 0.80 uses a balanced 1,600-image subset.
 - Research code. Not for clinical use.
 
 ## Citation
